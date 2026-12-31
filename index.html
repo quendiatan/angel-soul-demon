@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- the browser blocks every connection to any address other than this site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="An anime character who follows your face through the camera. Camera video stays on your device.">
+<link rel="icon" href="data:,"><title>Angel, Soul and Demon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Alegreya;font-weight:500;font-display:swap;src:url(alegreya-latin-500.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:500;font-display:swap;src:url(alegreya-latin-ext-500.woff2) format('woff2');unicode-range:U+100-2AF,U+1E00-1EFF}
+@font-face{font-family:Alegreya;font-weight:800;font-display:swap;src:url(alegreya-latin-800.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:800;font-display:swap;src:url(alegreya-latin-ext-800.woff2) format('woff2');unicode-range:U+100-2AF,U+1E00-1EFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2b2440;color:#f7f1ee;color-scheme:dark;font:500 18px/1.4 Alegreya,Georgia,serif;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+main{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0}
+main::before{content:'';position:absolute;inset:-30px;background:url(tlo.webp) center/cover;filter:blur(14px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s}canvas.jest{opacity:1}
+footer{position:relative;background:#2b2440;padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+h1{font-size:24px;line-height:1.05;font-weight:800;margin:0}p{margin:0}
+#st{flex:1 1 300px;max-width:70ch}#pr{flex:1 1 380px;font-size:17px;line-height:1.35}#pr b{display:block;font-weight:800;font-size:20px}
+body:not(.kam) #st{flex-basis:100%;max-width:none}.kam #pr{order:4;flex-basis:100%;font-size:15px;color:#c9bfd6}.kam #pr b{display:inline;font-size:inherit;font-weight:500}
+button{font:inherit;font-weight:800;min-height:46px;padding:8px 20px;cursor:pointer;border:2px solid #f7f1ee;background:none;color:inherit}
+#go{background:#ffd98a;border-color:#ffd98a;color:#2b2440}#go:disabled{background:#4a4163;border-color:#4a4163;color:#c9bfd6;cursor:default}#go[aria-pressed=true]{background:none;border-color:#f7f1ee;color:inherit}
+:focus-visible{outline:3px solid #8fd6ff;outline-offset:3px}[hidden]{display:none}
+@media(max-width:700px){h1{display:none}footer{padding:10px 14px}#pr,#st{flex-basis:100%;font-size:15px}#pr{order:-1}#pr b{font-size:17px}button{flex:1}}
+@media(max-height:500px) and (orientation:landscape){body{grid-template:minmax(0,1fr)/minmax(0,1fr) min(300px,42vw)}footer{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;overflow:auto}h1{display:none}button,#pr,#st,body:not(.kam) #st,.kam #pr{flex:none}#pr,#st{font-size:16px}}
+@media(prefers-reduced-motion:reduce){canvas{transition:none}}
+</style></head><body>
+<main><canvas id="pc" width="857" height="857" role="img" aria-label="Character with horns, a halo, angel wings and butterfly wings"></canvas></main>
+<footer><h1>Angel, Soul and Demon</h1><button id="go" aria-describedby="pr" disabled aria-pressed="false">Turn on camera</button><p id="pr"><b>Your camera video stays on your device.</b> This page never sends or records it.</p><button id="ze" hidden>Recenter</button><p id="st" role="status">Loading.</p></footer>
+<video id="vi" playsinline muted hidden></video>
+<script src="wspolne.js"></script><script src="kamera.js"></script><script src="silnik.js"></script><script type="module" src="strona.js"></script>
+</body></html>
